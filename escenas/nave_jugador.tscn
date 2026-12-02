@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://0b4dohoqrcvm"]
+
+[ext_resource type="Script" uid="uid://blx6r52rx5shb" path="res://scripts/nave_jugador.gd" id="1_2sulk"]
+[ext_resource type="Texture2D" uid="uid://c8n5wm3y4dx6g" path="res://sprites/naves/enterprise.png" id="2_1tmqq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67ap7"]
+atlas = ExtResource("2_1tmqq")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5o0m"]
+atlas = ExtResource("2_1tmqq")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8rdk"]
+atlas = ExtResource("2_1tmqq")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0767l"]
+atlas = ExtResource("2_1tmqq")
+region = Rect2(0, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cu2l1"]
+atlas = ExtResource("2_1tmqq")
+region = Rect2(100, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6jbi"]
+atlas = ExtResource("2_1tmqq")
+region = Rect2(200, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udrvw"]
+atlas = ExtResource("2_1tmqq")
+region = Rect2(0, 200, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l5o0m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67ap7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5o0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8rdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0767l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cu2l1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s6jbi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udrvw")
+}],
+"loop": 1,
+"name": &"AnimacionJugador",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m8rdk"]
+radius = 6.0
+height = 68.0
+
+[node name="NaveJugador" type="CharacterBody2D" unique_id=932752174 groups=["jugador"]]
+script = ExtResource("1_2sulk")
+
+[node name="SpriteNave" type="AnimatedSprite2D" parent="." unique_id=656657687]
+sprite_frames = SubResource("SpriteFrames_l5o0m")
+animation = &"AnimacionJugador"
+autoplay = "AnimacionJugador"
+
+[node name="ColisionNave" type="CollisionShape2D" parent="." unique_id=1765912230]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_m8rdk")
+
+[node name="ColisionNave2" type="CollisionShape2D" parent="." unique_id=292727134]
+position = Vector2(28, 24)
+shape = SubResource("CapsuleShape2D_m8rdk")
+
+[node name="ColisionNave3" type="CollisionShape2D" parent="." unique_id=1115206045]
+position = Vector2(-28, 24)
+shape = SubResource("CapsuleShape2D_m8rdk")
+
+[node name="cañon izquierdo" type="Marker2D" parent="." unique_id=1748963339]
+position = Vector2(-28, -6)
+
+[node name="cañon derecho" type="Marker2D" parent="." unique_id=1185071820]
+position = Vector2(28, -6)

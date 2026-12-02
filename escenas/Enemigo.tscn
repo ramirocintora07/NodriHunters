@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://cgc6ctvvcjrwo"]
+
+[ext_resource type="Script" uid="uid://cax4it1ce43tq" path="res://scripts/enemigo.gd" id="1_p2sjk"]
+[ext_resource type="Texture2D" uid="uid://cjnnkn1u7f6c5" path="res://sprites/naveEnemiga/meltokdown.png" id="1_usilb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8w0r3"]
+radius = 29.068884
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2sjk"]
+atlas = ExtResource("1_usilb")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xbsc"]
+atlas = ExtResource("1_usilb")
+region = Rect2(200, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qws2e"]
+atlas = ExtResource("1_usilb")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6yrh"]
+atlas = ExtResource("1_usilb")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8s8li"]
+atlas = ExtResource("1_usilb")
+region = Rect2(0, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouvtx"]
+atlas = ExtResource("1_usilb")
+region = Rect2(100, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_naye4"]
+atlas = ExtResource("1_usilb")
+region = Rect2(200, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82hni"]
+atlas = ExtResource("1_usilb")
+region = Rect2(0, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2si4"]
+atlas = ExtResource("1_usilb")
+region = Rect2(100, 200, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8w0r3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2sjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xbsc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2sjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qws2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6yrh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8s8li")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ouvtx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_naye4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82hni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2si4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2sjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2sjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2sjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2sjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2sjk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Enemigo" type="Area2D" unique_id=1345456382]
+script = ExtResource("1_p2sjk")
+
+[node name="ColisionEnemigo" type="CollisionShape2D" parent="." unique_id=620771869]
+position = Vector2(-7.748604e-06, 2.3841858e-07)
+scale = Vector2(0.6999998, 0.7)
+shape = SubResource("CircleShape2D_8w0r3")
+
+[node name="AnimacionEnemigo" type="AnimatedSprite2D" parent="." unique_id=1103365723]
+position = Vector2(-7.748604e-06, 2.3841858e-07)
+scale = Vector2(0.6999998, 0.7)
+sprite_frames = SubResource("SpriteFrames_8w0r3")
+autoplay = "default"
+frame_progress = 0.9707708
+
+[node name="LaserEnemigo" type="Marker2D" parent="." unique_id=351239643]
+position = Vector2(-7.6293945e-06, 22)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=75405289]
+rect = Rect2(-18, -17, 34, 35)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

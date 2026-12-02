@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://d2cyu4odyc6m8"]
+
+[ext_resource type="Script" uid="uid://bxq7tk5ys584f" path="res://escenas/Intro.gd" id="1_uqcjr"]
+[ext_resource type="Script" uid="uid://ttnfyt40rbxq" path="res://escenas/espacio_intro.gd" id="2_uqcjr"]
+[ext_resource type="Texture2D" uid="uid://ba3c4grivhh6d" path="res://sprites/fondo/fondo estaticco.png" id="3_gham6"]
+[ext_resource type="Shader" uid="uid://dnxdcbkbsnjcu" path="res://shaderEstrellas.gdshader" id="4_8w367"]
+[ext_resource type="Script" uid="uid://tnxv4og7pexp" path="res://escenas/estrellas_intro.gd" id="4_uqcjr"]
+[ext_resource type="Texture2D" uid="uid://caygf13a0qhvb" path="res://sprites/fondo/estrellas.png" id="5_xaxtn"]
+[ext_resource type="Texture2D" uid="uid://c8n5wm3y4dx6g" path="res://sprites/naves/enterprise.png" id="6_js60u"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7s77i"]
+shader = ExtResource("4_8w367")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_psarc"]
+atlas = ExtResource("6_js60u")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xtjh"]
+atlas = ExtResource("6_js60u")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_od6r6"]
+atlas = ExtResource("6_js60u")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8et4n"]
+atlas = ExtResource("6_js60u")
+region = Rect2(0, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrc1w"]
+atlas = ExtResource("6_js60u")
+region = Rect2(100, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rq0vh"]
+atlas = ExtResource("6_js60u")
+region = Rect2(200, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxdkl"]
+atlas = ExtResource("6_js60u")
+region = Rect2(0, 200, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cw456"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_psarc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5xtjh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_od6r6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8et4n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrc1w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rq0vh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxdkl")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="Intro" type="Node2D" unique_id=1778126590]
+script = ExtResource("1_uqcjr")
+
+[node name="ParallaxFondoTotal" type="ParallaxBackground" parent="." unique_id=279922387]
+script = ExtResource("2_uqcjr")
+
+[node name="ParallaxFondo" type="ParallaxLayer" parent="ParallaxFondoTotal" unique_id=299070849]
+motion_mirroring = Vector2(0, 800)
+
+[node name="fondoespacio" type="Sprite2D" parent="ParallaxFondoTotal/ParallaxFondo" unique_id=243453003]
+texture_repeat = 3
+scale = Vector2(2.1270833, 1.1990633)
+texture = ExtResource("3_gham6")
+centered = false
+
+[node name="Parallax2D" type="Parallax2D" parent="ParallaxFondoTotal" unique_id=1255819290]
+scroll_scale = Vector2(2, 2)
+scroll_offset = Vector2(-7, 179)
+repeat_size = Vector2(60, 128)
+autoscroll = Vector2(0, 30)
+repeat_times = 31
+script = ExtResource("4_uqcjr")
+
+[node name="estrellas" type="Sprite2D" parent="ParallaxFondoTotal/Parallax2D" unique_id=918273180]
+material = SubResource("ShaderMaterial_7s77i")
+texture = ExtResource("5_xaxtn")
+
+[node name="nave" type="AnimatedSprite2D" parent="." unique_id=1424854355]
+sprite_frames = SubResource("SpriteFrames_cw456")
+autoplay = "default"
+frame_progress = 0.14587723

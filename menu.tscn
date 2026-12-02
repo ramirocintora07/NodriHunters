@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bworyv8l66h5l"]
+
+[ext_resource type="Script" path="res://control.gd" id="1_mae5d"]
+[ext_resource type="Texture2D" uid="uid://dm4o5jbvwtlc1" path="res://icon.svg" id="3_ytr4m"]
+
+[node name="Control" type="Control" unique_id=1896888198]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mae5d")
+
+[node name="Label" type="Label" parent="." unique_id=1008981395]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=943753601]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=178645489]
+layout_mode = 2
+text = "INICIAR JUEGO"
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=406446761]
+layout_mode = 2
+text = "SALIR"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=386568762]
+position = Vector2(519, 163)
+scale = Vector2(1.5390625, 1)
+texture = ExtResource("3_ytr4m")
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_button_2_pressed"]

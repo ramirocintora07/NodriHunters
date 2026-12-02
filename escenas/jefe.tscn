@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ca3kila2rmls5"]
+
+[ext_resource type="Script" uid="uid://cyu01bgytb5op" path="res://jefe.gd" id="1_2su6u"]
+[ext_resource type="PackedScene" uid="uid://cc0wd5qg34dt" path="res://escenas/disparo enemigo.tscn" id="2_vmol7"]
+[ext_resource type="Texture2D" uid="uid://bxyv4atrfqjh6" path="res://sprites/boss/jefe.png" id="3_rqidq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8w0r3"]
+size = Vector2(509.5, 236)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caoxt"]
+size = Vector2(328, 152)
+
+[node name="jefe" type="Area2D" unique_id=1345456382]
+script = ExtResource("1_2su6u")
+escena_disparo = ExtResource("2_vmol7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2049493004]
+texture = ExtResource("3_rqidq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=911541116]
+position = Vector2(3, -84)
+shape = SubResource("RectangleShape2D_8w0r3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=2037281432]
+position = Vector2(1, 110)
+shape = SubResource("RectangleShape2D_caoxt")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1752244930]
+position = Vector2(1, 188)

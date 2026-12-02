@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cc0wd5qg34dt"]
+
+[ext_resource type="Script" uid="uid://c303d0fcktalb" path="res://scripts/disparo_enemigo.gd" id="1_gfty2"]
+[ext_resource type="Texture2D" uid="uid://4goiconfr3au" path="res://sprites/naveJugador/disparo enterprise.png" id="2_gfty2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gfty2"]
+radius = 2.0
+height = 16.0
+
+[node name="DisparoEnemigo" type="Area2D" unique_id=1810623065]
+script = ExtResource("1_gfty2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=234642992]
+shape = SubResource("CapsuleShape2D_gfty2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=700419047]
+position = Vector2(1, 5)
+texture = ExtResource("2_gfty2")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="Sprite2D" unique_id=164443250]
+position = Vector2(-1, -3)
+rect = Rect2(-3, -10, 6, 16)
+
+[connection signal="area_shape_entered" from="." to="." method="_on_area_shape_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="Sprite2D/VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

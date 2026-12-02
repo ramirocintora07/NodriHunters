@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cojoux0o4ym88"]
+
+[ext_resource type="Script" uid="uid://ru36oup3l4rf" path="res://scripts/PANTALLA.gd" id="1_lm8ir"]
+[ext_resource type="Script" uid="uid://b8ojty3qp7157" path="res://scripts/fondo_estatico.gd" id="2_25ibd"]
+[ext_resource type="PackedScene" uid="uid://0b4dohoqrcvm" path="res://escenas/nave_jugador.tscn" id="2_bkiyd"]
+[ext_resource type="Shader" uid="uid://dnxdcbkbsnjcu" path="res://shaderEstrellas.gdshader" id="4_l5o0m"]
+[ext_resource type="Texture2D" uid="uid://caygf13a0qhvb" path="res://sprites/fondo/estrellas.png" id="7_l5o0m"]
+[ext_resource type="Texture2D" uid="uid://ba3c4grivhh6d" path="res://sprites/fondo/fondo estaticco.png" id="8_67ap7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_67ap7"]
+shader = ExtResource("4_l5o0m")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8w0r3"]
+size = Vector2(26.5, 1038)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l5o0m"]
+size = Vector2(31, 1020.875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m8rdk"]
+size = Vector2(1052, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0767l"]
+size = Vector2(1040.75, 20)
+
+[node name="PANTALLA" type="Node2D" unique_id=623179485]
+script = ExtResource("1_lm8ir")
+
+[node name="Timer" type="Timer" parent="." unique_id=1601198919]
+wait_time = 2.0
+autostart = true
+
+[node name="ParallaxFondoTotal" type="ParallaxBackground" parent="." unique_id=2113867769]
+script = ExtResource("2_25ibd")
+
+[node name="ParallaxFondo" type="ParallaxLayer" parent="ParallaxFondoTotal" unique_id=1334094594]
+motion_mirroring = Vector2(0, 800)
+
+[node name="SpriteFondoEstatico" type="Sprite2D" parent="ParallaxFondoTotal/ParallaxFondo" unique_id=426356039]
+texture_repeat = 3
+scale = Vector2(2.1270833, 1.1990633)
+texture = ExtResource("8_67ap7")
+centered = false
+
+[node name="Parallax2D" type="Parallax2D" parent="ParallaxFondoTotal" unique_id=386430694]
+scroll_scale = Vector2(2, 2)
+scroll_offset = Vector2(-7, 179)
+repeat_size = Vector2(60, 128)
+autoscroll = Vector2(0, 30)
+repeat_times = 31
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxFondoTotal/Parallax2D" unique_id=1833751246]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_67ap7")
+texture = ExtResource("7_l5o0m")
+
+[node name="NaveJugador" parent="." unique_id=932752174 instance=ExtResource("2_bkiyd")]
+
+[node name="LimitesPantalla" type="StaticBody2D" parent="." unique_id=257848833]
+position = Vector2(95, 31)
+
+[node name="ParedDerecha" type="CollisionShape2D" parent="LimitesPantalla" unique_id=267779703]
+position = Vector2(-109.75, 489)
+shape = SubResource("RectangleShape2D_8w0r3")
+
+[node name="ParedIzquierda" type="CollisionShape2D" parent="LimitesPantalla" unique_id=1055279040]
+position = Vector2(940, 478.4375)
+shape = SubResource("RectangleShape2D_l5o0m")
+
+[node name="Techo" type="CollisionShape2D" parent="LimitesPantalla" unique_id=988446621]
+position = Vector2(431, -43)
+shape = SubResource("RectangleShape2D_m8rdk")
+
+[node name="Piso" type="CollisionShape2D" parent="LimitesPantalla" unique_id=316388288]
+position = Vector2(410.375, 1000)
+shape = SubResource("RectangleShape2D_0767l")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

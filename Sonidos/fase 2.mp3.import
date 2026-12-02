@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bfdqerd0jr8y1"
+path="res://.godot/imported/fase 2.mp3-da741c6c49487dd24475e139441107a7.mp3str"
+
+[deps]
+
+source_file="res://Sonidos/fase 2.mp3"
+dest_files=["res://.godot/imported/fase 2.mp3-da741c6c49487dd24475e139441107a7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

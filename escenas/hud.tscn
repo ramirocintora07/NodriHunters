@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dbprifealvbcv"]
+
+[ext_resource type="Script" uid="uid://fybvnk41t4tw" path="res://scripts/HUD.gd" id="1_m5lxu"]
+[ext_resource type="Texture2D" uid="uid://4hs108008wp8" path="res://sprites/naveJugador/barra_vida_fondo.png" id="2_0sskl"]
+[ext_resource type="Texture2D" uid="uid://b7hfps0h4eak5" path="res://sprites/naveJugador/barra_vida_relleno.png" id="3_hrvm2"]
+
+[node name="HUD" type="CanvasLayer" unique_id=260627915]
+script = ExtResource("1_m5lxu")
+
+[node name="Barra" type="TextureProgressBar" parent="." unique_id=1526500800]
+unique_name_in_owner = true
+offset_left = 2.0
+offset_top = 990.0
+offset_right = 322.0
+offset_bottom = 1026.0
+max_value = 10.0
+step = 0.01
+value = 10.0
+texture_under = ExtResource("2_0sskl")
+texture_progress = ExtResource("3_hrvm2")
+
+[node name="Puntaje" type="Label" parent="." unique_id=728144582]
+unique_name_in_owner = true
+offset_right = 139.0
+offset_bottom = 30.0
+
+[node name="Fin" type="Label" parent="." unique_id=1437309032]
+unique_name_in_owner = true
+offset_left = 40.0
+offset_top = 3.0
+offset_right = 80.0
+offset_bottom = 26.0
